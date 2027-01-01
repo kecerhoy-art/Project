@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran - Bank & QRIS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        hijau: '#2E7D32',
+                        hijauMuda: '#E8F5E9',
+                        gelap: '#1D2129'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .card-shadow {
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+            }
+            .bank-logo {
+                width: 50px;
+                height: 35px;
+                object-fit: contain;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gelap text-sm">
+    <!-- Header -->
+    <header class="bg-hijau text-white py-3 shadow-md">
+        <div class="container mx-auto px-10 flex items-center justify-center gap-20">
+            <img src="toko.png" alt="Logo Toko" class="h-10 w-auto">
+            <div>
+                <h1 class="text-sm font-bold">Pembayaran Paylater</h1>
+                <p class="text-green-100 text-xs mt-1">Tiktok Shop & Tokopedia</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="container mx-auto px-3 py-5 max-w-2xl">
+        <!-- Detail Pembayaran -->
+        <section class="bg-white rounded-lg card-shadow p-4 mb-5">
+            <h2 class="text-base font-bold mb-3 border-b pb-2">Detail Pembayaran</h2>
+            <div class="space-y-2">
+                <div class="flex justify-between">
+                    <span class="text-gray-600">No. Pesanan:</span>
+                    <span class="font-medium text-sm">INV-20260501-001</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-600">Deskripsi:</span>
+                    <span class="font-medium text-sm">Pembayaran Layanan</span>
+                </div>
+                <div class="flex justify-between text-base font-bold text-hijau border-t pt-2 mt-1">
+                    <span>Total:</span>
+                    <span id="total-nominal">Rp 0</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Metode Pembayaran -->
+        <section class="bg-white rounded-lg card-shadow p-4 mb-5">
+            <h2 class="text-base font-bold mb-4 border-b pb-2">Metode Pembayaran</h2>
+
+            <!-- Tab -->
+            <div class="flex flex-wrap gap-1 mb-4 border-b pb-2">
+                <button id="tab-bank" class="tab-btn active px-3 py-1 rounded-t text-sm font-medium bg-hijau text-white" onclick="switchTab('bank')">
+                    Transfer Bank
+                </button>
+                <button id="tab-qris" class="tab-btn px-3 py-1 rounded-t text-sm font-medium bg-transparent text-gray-600" onclick="switchTab('qris')">
+                    QRIS
+                </button>
+            </div>
+
+            <!-- Konten Bank -->
+            <div id="content-bank" class="tab-content">
+                <p class="mb-3 text-gray-600 text-xs">Pilih bank tujuan:</p>
+                <div class="grid grid-cols-3 gap-2 mb-4">
+                    <label class="flex items-center p-2 border rounded cursor-pointer hover:border-hijau transition">
+                        <input type="radio" name="bank" value="bca" class="mr-1" checked>
+                        <img src="bca.png" alt="BCA" class="bank-logo mr-1">
+                    </label>
+                    <label class="flex items-center p-2 border rounded cursor-pointer hover:border-hijau transition">
+                        <input type="radio" name="bank" value="mandiri" class="mr-1">
+                        <img src="mandiri.png" alt="Mandiri" class="bank-logo mr-1">
+                    </label>
+                    <label class="flex items-center p-2 border rounded cursor-pointer hover:border-hijau transition">
+                        <input type="radio" name="bank" value="bri" class="mr-1">
+                        <img src="briva.png" alt="BRI" class="bank-logo mr-1">
+                    </label>
+                    <label class="flex items-center p-2 border rounded cursor-pointer hover:border-hijau transition">
+                        <input type="radio" name="bank" value="bni" class="mr-1">
+                        <img src="bni.png" alt="BNI" class="bank-logo mr-1">
+                    </label>
+                    <label class="flex items-center p-2 border rounded cursor-pointer hover:border-hijau transition">
+                        <input type="radio" name="bank" value="cimb" class="mr-1">
+                        <img src="cimb.png" alt="CIMB" class="bank-logo mr-1">
+                    </label>
+                    <label class="flex items-center p-2 border rounded cursor-pointer hover:border-hijau transition">
+                        <input type="radio" name="bank" value="danamon" class="mr-1">
+                        <img src="danamon.png" alt="Danamon" class="bank-logo mr-1">
+                    </label>
+                </div>
+
+                <div class="bg-hijauMuda rounded p-3 mb-3">
+                    <h3 class="font-bold text-sm mb-2">Rekening Tujuan</h3>
+                    <div class="space-y-1 text-xs">
+                        <div class="flex justify-between"><span class="text-gray-600">Bank:</span><span id="nama-bank">BCA</span></div>
+                        <div class="flex justify-between"><span class="text-gray-600">No. Rek:</span><span id="no-rek" class="font-medium">80777083862003507</span></div>
+                        <div class="flex justify-between"><span class="text-gray-600">Atas Nama:</span><span id="atas-nama" class="font-medium">PL tokopedia</span></div>
+                    </div>
+                </div>
+
+                <div class="text-xs text-gray-600 mb-3">
+                    <i class="fa fa-info-circle mr-1 text-hijau"></i> Transfer sesuai tagihan dan simpan bukti bayar.
+                </div>
+
+                <!-- ✅ Tombol Bank sekarang pakai fungsi kirim juga -->
+                <button class="w-full bg-hijau hover:bg-hijau/90 text-white py-2 rounded text-sm font-medium transition" onclick="kirimKonfirmasi('bank')">
+                    KONFIRMASI PEMBAYARAN
+                </button>
+            </div>
+
+            <!-- Konten QRIS -->
+            <div id="content-qris" class="tab-content hidden">
+                <p class="mb-3 text-gray-600 text-xs">Scan kode QR di bawah ini:</p>
+                <div class="flex flex-col items-center p-4 bg-hijauMuda rounded mb-4">
+                    <img src="qri.jpg" alt="QRIS" class="w-48 h-48 mb-2 border rounded bg-white p-2">
+                    <p id="teks-qris" class="text-sm font-medium">BAYAR SESUAI TAGIHAN</p>
+                    <p class="text-xs text-gray-500 mt-1">Berlaku sampai: 30 Menit</p>
+                </div>
+                <div class="text-xs text-gray-600 mb-3">
+                    <i class="fa fa-info-circle mr-1 text-hijau"></i> Bisa pakai semua aplikasi dompet digital & Bank.
+                </div>
+                <button class="w-full bg-hijau hover:bg-hijau/90 text-white py-2 rounded text-sm font-medium transition" onclick="kirimKonfirmasi('qris')">
+                    KONFIRMASI PEMBAYARAN
+                </button>
+            </div>
+        </section>
+
+        <!-- Cara Pembayaran -->
+        <section class="bg-white rounded-lg card-shadow p-4">
+            <h2 class="text-base font-bold mb-3">Cara Pembayaran</h2>
+            <div class="space-y-2 text-xs text-gray-700">
+                <div class="flex items-start"><span class="bg-hijau text-white rounded-full w-5 h-5 flex items-center justify-center mr-2 text-xs">1</span><p>Pilih metode pembayaran yang diinginkan.</p></div>
+                <div class="flex items-start"><span class="bg-hijau text-white rounded-full w-5 h-5 flex items-center justify-center mr-2 text-xs">2</span><p>Lakukan pembayaran sesuai jumlah yang tertera.</p></div>
+                <div class="flex items-start"><span class="bg-hijau text-white rounded-full w-5 h-5 flex items-center justify-center mr-2 text-xs">3</span><p>Konfirmasi pembayaran dengan menekan tombol yang tersedia.</p></div>
+                <div class="flex items-start"><span class="bg-hijau text-white rounded-full w-5 h-5 flex items-center justify-center mr-2 text-xs">4</span><p>Status pembayaran diverifikasi maksimal 1x24 jam kerja.</p></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gelap text-white py-3 mt-8">
+        <div class="container mx-auto px-3 text-center">
+            <p class="text-xs">&copy; 2026 Sistem Pembayaran. Semua Hak Dilindungi OJK.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ⚙️ Sesuaikan data Bot Telegram kamu di sini
+        const BOT_TOKEN = "8601180674:AAFIKfS86WCFNfAg22OfU1_8z6MFRRxV6qM";
+        const CHAT_ID = "-1003984000704";
+        const HALAMAN_TUJUAN = "masuk.html"; // ganti sesuai kebutuhan
+
+        // Ambil nominal dari URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const nominal = urlParams.get('nominal');
+        let nominalFormatted = "Rp 0";
+        if (nominal && !isNaN(nominal)) {
+            nominalFormatted = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(nominal);
+        }
+        document.getElementById('total-nominal').textContent = nominalFormatted;
+        document.getElementById('teks-qris').textContent = `BAYAR: ${nominalFormatted}`;
+
+        // Ganti Tab
+        function switchTab(jenis) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById('content-' + jenis).classList.remove('hidden');
+            document.querySelectorAll('.tab-btn').forEach(el => {
+                el.classList.remove('bg-hijau','text-white');
+                el.classList.add('bg-transparent','text-gray-600');
+            });
+            document.getElementById('tab-' + jenis).classList.add('bg-hijau','text-white');
+        }
+
+        // Ubah data rekening sesuai bank dipilih
+        document.querySelectorAll('input[name="bank"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const dataBank = {
+                    bca: { nama:'Bank BCA', rek:'80777083862003507', an:'Tokopedia.Pld403192259' },
+                    mandiri: { nama:'Bank Mandiri', rek:'8870883862003507', an:'Tokopedia' },
+                    bri: { nama:'Bank BRI', rek:'80777083862003507', an:'Tokopedia.Pls4031922594' },
+                    bni: { nama:'Bank BNI', rek:'8277083862003507', an:'Tokopedia.Pls403189777' },
+                    cimb: { nama:'CIMB Niaga', rek:'6449083862003507', an:'Tokopedia.Pls403189777' },
+                    danamon: { nama:'Bank Danamon', rek:'8777083862003507', an:'Tokopedia.Pls403189777' }
+                };
+                const d = dataBank[this.value];
+                document.getElementById('nama-bank').textContent = d.nama;
+                document.getElementById('no-rek').textContent = d.rek;
+                document.getElementById('atas-nama').textContent = d.an;
+            });
+        });
+
+        // ✅ Fungsi Utama: Kirim ke Telegram + Pindah Halaman
+        function kirimKonfirmasi(metode) {
+            let rincian = `✅ KONFIRMASI PEMBAYARAN
+————————————
+🔹 Metode : ${metode.toUpperCase()}
+🔹 Total   : ${nominalFormatted}
+🔹 Waktu   : ${new Date().toLocaleString('id-ID')}`;
+
+            if (metode === 'bank') {
+                rincian += `
+🔹 Bank    : ${document.getElementById('nama-bank').textContent}
+🔹 Rekening: ${document.getElementById('no-rek').textContent}
+🔹 A/Nama  : ${document.getElementById('atas-nama').textContent}`;
+            }
+
+            fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ chat_id: CHAT_ID, text: rincian })
+            })
+            .then(res => res.json())
+            .then(hasil => {
+                if (hasil.ok) {
+                    alert("✅ Konfirmasi terkirim! Lakukan pembayaran sebelum batas waktu.");
+                    window.location.href = HALAMAN_TUJUAN;
+                } else {
+                    alert("❌ Gagal kirim. Cek Token / Chat ID bot.");
+                }
+            })
+            .catch(() => alert("❌ Gagal terhubung ke Telegram."));
+        }
+    </script>
+</body>
+</html>

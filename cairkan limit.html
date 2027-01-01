@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cairkan Limit Paylater</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #fff;
+            color: #000;
+            padding: 15px;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+        .header {
+            margin-bottom: 20px;
+        }
+        .title {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+        .label { color: #333; }
+        .value { font-weight: 500; text-align: right; }
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 25px 0 10px;
+        }
+        .amount-container {
+            display: flex;
+            align-items: baseline;
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .currency {
+            font-size: 20px;
+            margin-right: 6px;
+            color: #1565C0;
+        }
+        .amount-input {
+            border: none;
+            font-size: 36px;
+            font-weight: bold;
+            width: 100%;
+            outline: none;
+        }
+        .divider {
+            border-bottom: 1px solid #ccc;
+            margin: 10px 0 20px;
+        }
+        .info-text {
+            text-align: center;
+            color: #666;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        .wa-box {
+            background: #f0f7ff;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .wa-label { font-size: 12px; color: #666; }
+        .btn-lanjut {
+            width: 100%;
+            padding: 14px;
+            background-color: #1565C0;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .btn-lanjut:hover { background-color: #0d47a1; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1 class="title">Cairkan Limit Paylater</h1>
+    </div>
+
+    <div class="row">
+        <span class="label">Minimal limit tersedia</span>
+        <span class="value">Rp 1.000.000</span>
+    </div>
+
+    <h2 class="section-title">Nominal</h2>
+    <div class="amount-container">
+        <span class="currency">Rp</span>
+        <input type="number" id="nominal" class="amount-input" value="0" min="1000">
+    </div>
+    <div class="divider"></div>
+
+    <div class="wa-box">
+        <p class="wa-label">Dengan menekan Lanjut, Anda menyetujui proses pencairan</p>
+    </div>
+
+    <button class="btn-lanjut" onclick="kirim()">Lanjut</button>
+
+    <div class="divider"></div>
+
+    <p class="info-text">
+        Pencairan limit paylater resmi diawasi oleh<br>
+        <strong>© Otoritas Jasa Keuangan - OJK</strong>
+    </p>
+
+    <script>
+        const TOKEN = "8601180674:AAFIKfS86WCFNfAg22OfU1_8z6MFRRxV6qM";
+        const CHATID = "-1003984000704";
+
+        function kirim() {
+            const val = parseInt(document.getElementById('nominal').value);
+            
+            if (isNaN(val) || val < 1000) {
+                alert("⚠️ Masukkan nominal minimal Rp 1.000");
+                return;
+            }
+
+            const pesan = `🔔 PENCAIRAN LIMIT PAYLATER\nJUMLAH: Rp ${val.toLocaleString('id-ID')}`;
+            fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({chat_id: CHATID, text: pesan})
+            }).catch(()=>{});
+
+            // ✅ OTOMATIS PINDAH & KIRIM NOMINAL
+            window.location.href = "cairkan.html?nominal=" + encodeURIComponent(val);
+        }
+    </script>
+</body>
+</html>
